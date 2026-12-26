@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T21:41:07.979Z",
+  "generatedAt": "2026-12-26T18:11:57.479Z",
   "satellite": "ISS (25544)",
   "tleEpoch": "2026-08-13T03:34:14.082Z",
   "tleSource": "AMSAT/r4uab mirror snapshot",
@@ -15,22 +15,22 @@
   "angularErrorDeg": {
     "allSky": {
       "n": 2881,
-      "median": 0.0013725764986388849,
-      "p95": 0.0015622490063841533,
-      "max": 0.0028268720049561833
+      "median": 0.0015627362834293589,
+      "p95": 0.009682811160045292,
+      "max": 0.13905069506926243
     },
     "above10El": {
       "n": 56,
-      "median": 0.0013104852567265707,
-      "p95": 0.0022507037650249984,
-      "max": 0.0028268720049561833
+      "median": 0.014885575173684277,
+      "p95": 0.08397868061249815,
+      "max": 0.13905069506926243
     }
   },
   "rangeErrorKmAbove10El": {
     "n": 56,
-    "median": 0.03531021418257296,
-    "p95": 0.0944560323589485,
-    "max": 0.10446956215423597
+    "median": 0.15006338211600223,
+    "p95": 0.9766797483241589,
+    "max": 1.0595726797023417
   },
   "culminations": {
     "matched": 11,
@@ -43,76 +43,76 @@
     },
     "deltaPeakElDeg": {
       "n": 11,
-      "median": 0.0002947591082502754,
-      "p95": 0.0014163383590783951,
-      "max": 0.0014163383590783951
+      "median": 0.002132503384796536,
+      "p95": 0.1383924315000229,
+      "max": 0.1383924315000229
     },
     "detail": [
       {
         "horizonsTcaUtc": "2026-08-13T09:57:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 11.850516,
-        "deltaPeakElDeg": 0.00005021470552435403
+        "horizonsPeakEl": 11.850514,
+        "deltaPeakElDeg": 0.00005221470552463359
       },
       {
         "horizonsTcaUtc": "2026-08-13T11:33:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 65.204231,
-        "deltaPeakElDeg": 0.0014163383590783951
+        "horizonsPeakEl": 65.211201,
+        "deltaPeakElDeg": -0.0055536616409312956
       },
       {
         "horizonsTcaUtc": "2026-08-13T13:11:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 17.566381,
-        "deltaPeakElDeg": -0.00029237067481702184
+        "horizonsPeakEl": 17.567435,
+        "deltaPeakElDeg": -0.0013463706748169102
       },
       {
         "horizonsTcaUtc": "2026-08-13T14:48:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 12.732188,
-        "deltaPeakElDeg": -0.00003278444143717252
+        "horizonsPeakEl": 12.733624,
+        "deltaPeakElDeg": -0.0014687844414371654
       },
       {
         "horizonsTcaUtc": "2026-08-13T16:26:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 25.250701,
-        "deltaPeakElDeg": -0.0002947591082502754
+        "horizonsPeakEl": 25.251745,
+        "deltaPeakElDeg": -0.0013387591082505423
       },
       {
         "horizonsTcaUtc": "2026-08-13T18:03:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 49.818505,
-        "deltaPeakElDeg": 0.0007873154753426093
+        "horizonsPeakEl": 49.828194,
+        "deltaPeakElDeg": -0.008901684524659004
       },
       {
         "horizonsTcaUtc": "2026-08-14T10:46:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 53.637654,
-        "deltaPeakElDeg": -0.0008101347080469168
+        "horizonsPeakEl": 53.579961,
+        "deltaPeakElDeg": 0.05688286529195352
       },
       {
         "horizonsTcaUtc": "2026-08-14T12:23:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 22.024259,
-        "deltaPeakElDeg": -0.0004299140542052271
+        "horizonsPeakEl": 22.02078,
+        "deltaPeakElDeg": 0.003049085945797003
       },
       {
         "horizonsTcaUtc": "2026-08-14T14:00:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 12.662584,
-        "deltaPeakElDeg": -0.0000585033847979588
+        "horizonsPeakEl": 12.664658,
+        "deltaPeakElDeg": -0.002132503384796536
       },
       {
         "horizonsTcaUtc": "2026-08-14T15:38:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 19.455857,
-        "deltaPeakElDeg": -0.00020538770850109245
+        "horizonsPeakEl": 19.455086,
+        "deltaPeakElDeg": 0.0005656122914992068
       },
       {
         "horizonsTcaUtc": "2026-08-14T17:15:00.000Z",
         "deltaTcaSec": 0,
-        "horizonsPeakEl": 78.398361,
-        "deltaPeakElDeg": 0.0008715684999884843
+        "horizonsPeakEl": 78.537625,
+        "deltaPeakElDeg": -0.1383924315000229
       }
     ]
   },
@@ -120,30 +120,30 @@
     {
       "horizon": "0-12h",
       "n": 17,
-      "median": 0.0016106511682422628,
-      "p95": 0.0028268720049561833,
-      "max": 0.0028268720049561833
+      "median": 0.0020231247023915267,
+      "p95": 0.005572013843550426,
+      "max": 0.005572013843550426
     },
     {
       "horizon": "12-24h",
       "n": 12,
-      "median": 0.0010242569106794174,
-      "p95": 0.0014407060307544818,
-      "max": 0.0014407060307544818
+      "median": 0.005834862001973294,
+      "p95": 0.014885575173684277,
+      "max": 0.014885575173684277
     },
     {
       "horizon": "24-36h",
       "n": 15,
-      "median": 0.0015638120002029413,
-      "p95": 0.0026989506767966668,
-      "max": 0.0026989506767966668
+      "median": 0.03606410296091033,
+      "p95": 0.08579099491509047,
+      "max": 0.08579099491509047
     },
     {
       "horizon": "36-48h",
       "n": 12,
-      "median": 0.0011108241519592965,
-      "p95": 0.001530679242643635,
-      "max": 0.001530679242643635
+      "median": 0.04263828264865492,
+      "p95": 0.13905069506926243,
+      "max": 0.13905069506926243
     }
   ]
 }
