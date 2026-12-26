@@ -15,6 +15,13 @@ import { useLocation } from "@/hooks/useLocation";
 import { DEFAULT_LOCATIONS } from "@/lib/pass-calculator";
 import { ObserverLocation } from "@/types";
 
+/** The fields used from a Nominatim search result. Coordinates arrive as text. */
+interface NominatimPlace {
+  lat: string;
+  lon: string;
+  display_name: string;
+}
+
 export default function LocationInput() {
   const { observer, setLocation, requestGeolocation, setManualLocation } = useLocation();
   const [search, setSearch] = useState("");
@@ -42,9 +49,9 @@ export default function LocationInput() {
 
       if (!resp.ok) throw new Error("Geocoding service unavailable");
 
-      const data = await resp.json();
+      const data: NominatimPlace[] = await resp.json();
       setSearchResults(
-        data.map((r: any) => ({
+        data.map((r) => ({
           lat: parseFloat(r.lat),
           lon: parseFloat(r.lon),
           alt: 0,
@@ -63,7 +70,7 @@ export default function LocationInput() {
     try {
       await requestGeolocation();
       setError(null);
-    } catch (err) {
+    } catch {
       setError("Geolocation permission denied or unavailable");
     }
   };

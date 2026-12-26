@@ -8,7 +8,6 @@
 "use client";
 
 import { useSatelliteStore } from "@/lib/satellite-store";
-import { Satellite } from "@/types";
 import { orbitalVelocity, orbitType, tleEpochToDate } from "@/lib/orbit-utils";
 import { GROUP_COLORS } from "@/lib/constants";
 import { useSatCatRecord } from "@/hooks/useSatCatData";

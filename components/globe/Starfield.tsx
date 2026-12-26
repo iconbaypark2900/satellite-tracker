@@ -8,8 +8,8 @@
 
 "use client";
 
-import { useMemo, useRef } from "react";
-import { BufferGeometry, BufferAttribute, Color, Points, PointsMaterial, Mesh, SphereGeometry, MeshBasicMaterial, BackSide, AdditiveBlending } from "three";
+import { useMemo } from "react";
+import { BufferGeometry, BufferAttribute, Color, PointsMaterial, AdditiveBlending } from "three";
 
 /** Number of stars to generate procedurally. */
 const STAR_COUNT = 2000;

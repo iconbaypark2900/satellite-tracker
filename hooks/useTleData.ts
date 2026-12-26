@@ -6,11 +6,9 @@
  */
 
 import useSWR from "swr";
-import { fetchAllTles, fetchTleForGroup, clearTleCache, getTleAge } from "@/lib/tle-client";
+import { fetchAllTles, fetchTleForGroup, getTleAge } from "@/lib/tle-client";
 import { TleSet, SatelliteGroup } from "@/types";
 import { TLE_CACHE_TTL } from "@/lib/constants";
-
-const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
 export function useTleData() {
   const { data, error, isValidating, isLoading, mutate } = useSWR<{

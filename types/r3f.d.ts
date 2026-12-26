@@ -12,7 +12,7 @@ declare module "@react-three/fiber" {
     instanceColor: {
       args?: [InstancedBufferAttribute, number];
       attach?: string;
-      [key: string]: any;
+      [key: string]: unknown;
     };
   }
 }

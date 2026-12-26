@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# The token every job gets can read the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # Corepack ships with Node and reads the pnpm version from package.json,
+      # so no third-party action is needed.
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Lint and type check
+        run: pnpm lint
+      - name: Orbital-math tests
+        run: pnpm test
+      - name: Production build
+        # `next build` directly: the prebuild step refreshes the TLE cache from
+        # the network, and CI must not depend on Celestrak answering.
+        run: pnpm exec next build

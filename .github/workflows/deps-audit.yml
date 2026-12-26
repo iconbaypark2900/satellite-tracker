@@ -1,0 +1,32 @@
+name: Dependency audit
+
+# Weekly check of the dependencies against public advisory databases. A known
+# vulnerability fails the job: that is the signal.
+
+on:
+  schedule:
+    # Mondays, 04:00 UTC.
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    # Only when the dependency surface itself changes.
+    paths:
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deps-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: pnpm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: corepack enable
+      - name: Audit the lock file, development tools included
+        run: pnpm audit
