@@ -7,12 +7,9 @@ import * as satellite from "satellite.js";
 import {
   EARTH_RADIUS_KM,
   EARTH_MU,
-  EARTH_OMEGA,
   DEG_TO_RAD,
   RAD_TO_DEG,
   J2000_JD,
-  UNIX_TO_J2000_DAYS,
-  SIDEREAL_DAY_MIN,
   ORBIT_PATH_SEGMENTS,
   EARTH_MEAN_RADIUS_KM,
 } from "@/lib/constants";
@@ -299,8 +296,6 @@ export function ecefToGeodetic(
   const lonRad = Math.atan2(y, x);
   const lon = lonRad * RAD_TO_DEG;
 
-  const earthLat = Math.atan2(z, Math.sqrt(x * x + y * y));
-
   // Simplified — for precise conversion use satellite.js'
   // eciToGeodetic which handles Earth's oblateness
   const r = Math.sqrt(x * x + y * y + z * z);
@@ -409,8 +404,7 @@ export function computeGroundTrack(
  */
 export function isSatelliteLit(
   position: [number, number, number],
-  sunDir: [number, number, number],
-  date: Date
+  sunDir: [number, number, number]
 ): boolean {
   const [sx, sy, sz] = sunDir;
   const [x, y, z] = position;
@@ -466,7 +460,3 @@ export function orbitType(altitudeKm: number, inclinationDeg: number): string {
   if (altitudeKm < 35000) return "MEO";
   return "Elliptical";
 }
-
-// ─── Constants ───────────────────────────────────────── //
-
-const DAY = 86400; // seconds

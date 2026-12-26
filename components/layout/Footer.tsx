@@ -5,11 +5,7 @@
 
 "use client";
 
-import { useSatelliteStore } from "@/lib/satellite-store";
-
 export default function Footer() {
-  const tleAge = useSatelliteStore((s) => s.tleAge);
-
   return (
     <footer
       style={{

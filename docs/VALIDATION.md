@@ -4,18 +4,24 @@ This document quantifies the accuracy of this tracker's orbital
 predictions against an independent, authoritative reference: the
 [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) ephemeris service.
 
-**Headline result:** over a 48-hour window, this app's topocentric ISS
-predictions agree with JPL Horizons to a **median 0.0014° all-sky /
-0.0013° during overhead passes**, with slant-range
-agreement of **0.035 km median**, and every pass culmination matched
-within the 1-minute sampling grid.
+**Headline result:** over the 48 hours after its element set was issued, this
+app's topocentric ISS predictions are a **median 0.015° from JPL Horizons during
+overhead passes** (worst 0.14°) and 0.0016° over the whole sky. Slant range
+agrees to **0.15 km median**, and every pass culmination matched within the
+1-minute sampling grid.
 
-**This number is dominated by TLE age, not by the propagator.** The same
-measurement against an 82-hour-old element set gave 0.011° at el>10°, and
-against a 67-hour-old one, 0.039° — a factor of 30 spread from the identical
-code. Quote this figure only alongside the TLE epoch it was measured with, and
-re-run `npm run validate` after `npm run cache:tle` rather than trusting a
-recorded value.
+**An earlier version of this page claimed 0.0013° during passes. That figure was
+ten times too good.** It was measured on 13 August 2026, the day the element set
+was issued. Measured again on 26 December 2026, with the same element set and the
+code as it was in August, the error is the one above.
+
+The most likely reason is that most of the 48-hour window was still in the future
+in August. Horizons could then only give its own prediction, so the test compared
+two predictions. We cannot repeat the August request, so this is not proven. Quote
+these figures only for a window that has already passed.
+
+The age of the element set matters as much: `pnpm cache:tle` fetches fresh
+elements, and `pnpm validate` measures them.
 
 ## Methodology
 
@@ -42,27 +48,36 @@ pnpm cache:tle    # refresh the TLE snapshot
 pnpm validate     # fetches Horizons, writes docs/validation-results.json
 ```
 
-## Results (generated 2026-08-13, TLE epoch 2026-08-13 03:34 UTC)
+## Results (generated 2026-12-26, TLE epoch 2026-08-13 03:34 UTC)
 
-TLE age at generation: about 18 hours.
+The window is the 48 hours that follow the epoch.
 
 | Metric | Median | 95th pct | Max | N |
 |---|---|---|---|---|
-| Angular error, all sky (deg) | 0.0014 | 0.0016 | 0.0028 | 2881 |
-| Angular error, el>10° (deg) | 0.0013 | 0.0023 | 0.0028 | 56 |
-| Range error, el>10° (km) | 0.035 | 0.094 | 0.104 | 56 |
+| Angular error, all sky (deg) | 0.0016 | 0.0097 | 0.1391 | 2881 |
+| Angular error, el>10° (deg) | 0.0149 | 0.0840 | 0.1391 | 56 |
+| Range error, el>10° (km) | 0.150 | 0.977 | 1.060 | 56 |
 | Pass-peak timing error (s) | 0.0 | 0.0 | 0.0 | 11/11 passes |
-| Pass-peak elevation error (deg) | 0.0003 | 0.0014 | 0.0014 | 11 |
+| Pass-peak elevation error (deg) | 0.0021 | 0.1384 | 0.1384 | 11 |
+
+How the error during passes (el>10°) grows with the age of the element set:
+
+| Hours since TLE epoch | Median (deg) | Max (deg) | N |
+|---|---|---|---|
+| 0-12 | 0.002 | 0.006 | 17 |
+| 12-24 | 0.006 | 0.015 | 12 |
+| 24-36 | 0.036 | 0.086 | 15 |
+| 36-48 | 0.043 | 0.139 | 12 |
 
 Notes on reading the numbers:
 
 - Angular error is larger during passes (el>10°) than all-sky because
   the satellite is *closer*: the same few-hundred-meter position error
   subtends a larger angle at 500 km slant range than at 2000 km.
-- The range error (median 0.4 km, max 1.6 km over 48h) sits inside
+- The range error (median 0.15 km, max 1.1 km over 48h) sits inside
   SGP4's well-documented 1-3 km accuracy envelope for LEO objects with
   fresh elements.
-- Error grows with TLE age (~2-6× from the first 12h to hour 36-48),
+- Error grows with TLE age (about 20× from the first 12h to hour 36-48),
   which is exactly the expected SGP4 staleness behavior — and why the
   UI surfaces per-satellite TLE epoch age.
 

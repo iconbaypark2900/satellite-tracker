@@ -13,7 +13,7 @@ import { TIME_SLIDER_MIN, TIME_SLIDER_MAX, TIME_SLIDER_STEP } from "@/lib/consta
 import { useSatelliteStore } from "@/lib/satellite-store";
 
 export default function TimeSlider() {
-  const { offsetMinutes, isPlaying, speed, simTime, setTime, reset, play, pause, setSpeed } = useTimeControl();
+  const { offsetMinutes, isPlaying, speed, simTime, reset, play, pause, setSpeed } = useTimeControl();
   const { setTimeOffset } = useSatelliteStore();
 
   // Format time offset for display

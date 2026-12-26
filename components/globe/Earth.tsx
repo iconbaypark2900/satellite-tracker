@@ -11,7 +11,6 @@
 "use client";
 
 import {
-  MeshBasicMaterial,
   CanvasTexture,
   Color,
   BackSide,
@@ -22,7 +21,7 @@ import {
   SRGBColorSpace,
   Vector3,
 } from "three";
-import { useMemo, useRef, useEffect, useState } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { useSunPosition } from "@/hooks/useSunPosition";
 import { EARTH_MEAN_RADIUS_KM } from "@/lib/constants";
 import EcefFrame from "./EcefFrame";

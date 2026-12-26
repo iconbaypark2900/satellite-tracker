@@ -6,7 +6,7 @@
 
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
-import { enableMapSet } from "immer";
+import { castDraft, enableMapSet } from "immer";
 
 // The store keeps satellites in a Map; immer needs the MapSet plugin to
 // draft it (addSatellite/updateSatellite throw without this).
@@ -16,10 +16,8 @@ import {
   Satellite,
   SatelliteGroup,
   ConstellationFilter,
-  TimeControlState,
   ObserverLocation,
   PassPrediction,
-  TleSet,
   GroundStation,
 } from "@/types";
 
@@ -126,11 +124,11 @@ export const useSatelliteStore = create<SatelliteStore>()(
     setSatellites: (sats) =>
       set((state) => {
         if (sats instanceof Map) {
-          state.satellites = sats as any;
+          state.satellites = castDraft(sats);
         } else {
-          state.satellites = new Map(
-            sats.map((s) => [s.noradId, s])
-          ) as any;
+          state.satellites = castDraft(
+            new Map(sats.map((s) => [s.noradId, s]))
+          );
         }
       }),
 

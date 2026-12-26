@@ -14,7 +14,6 @@ import { propagateSatellite, dateToJulian } from "@/lib/orbit-utils";
 import {
   DEG_TO_RAD,
   RAD_TO_DEG,
-  EARTH_RADIUS_KM,
   AU_KM,
   MIN_PASS_ELEVATION_DEG,
 } from "@/lib/constants";

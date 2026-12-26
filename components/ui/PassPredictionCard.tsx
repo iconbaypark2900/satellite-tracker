@@ -13,7 +13,7 @@ interface Props {
   satelliteName: string;
 }
 
-export default function PassPredictionCard({ pass, satelliteName }: Props) {
+export default function PassPredictionCard({ pass }: Props) {
   // Prefix with the weekday when the pass isn't today
   const dayPrefix =
     pass.startTime.toDateString() === new Date().toDateString()

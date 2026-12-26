@@ -7,15 +7,15 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { Color } from "three";
+import { Color, type AmbientLight, type DirectionalLight } from "three";
 import { useRef } from "react";
 import { useSunPosition } from "@/hooks/useSunPosition";
 
 const SUN_DISTANCE = 1e8; // km (effectively infinite)
 
 export default function SunLighting() {
-  const directionalLightRef = useRef<any>(null);
-  const ambientLightRef = useRef<any>(null);
+  const directionalLightRef = useRef<DirectionalLight>(null);
+  const ambientLightRef = useRef<AmbientLight>(null);
 
   const sunPos = useSunPosition();
 

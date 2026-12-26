@@ -4,7 +4,7 @@
  */
 
 import { unixToJulian } from "@/lib/orbit-utils";
-import { DEG_TO_RAD, RAD_TO_DEG, J2000_JD, EARTH_RADIUS_KM } from "@/lib/constants";
+import { DEG_TO_RAD, RAD_TO_DEG, J2000_JD } from "@/lib/constants";
 
 // ─── Types ───────────────────────────────────────────── //
 
@@ -102,12 +102,6 @@ export function getTerminatorPoints(
     const lat = Math.atan2(
       -Math.sin(dlon),
       Math.cos(dlon) * Math.sin(slat) - Math.cos(slat) * Math.tan(slat)
-    );
-
-    // Simplify: terminator is approximately at ±90° from subsolar point
-    // Use a simpler approximation
-    const termLat = Math.asin(
-      Math.sin(slat) * Math.cos(dlon) * 0 // terminator boundary
     );
 
     points.push({

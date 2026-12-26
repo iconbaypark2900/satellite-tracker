@@ -7,11 +7,10 @@
  */
 
 import { useEffect } from "react";
-import useSWR, { mutate } from "swr";
+import useSWR from "swr";
 import { useSatelliteStore } from "@/lib/satellite-store";
 import { TLE_CACHE_TTL } from "@/lib/constants";
 import { Satellite, TleSet, SatelliteGroup, SatelliteOperator } from "@/types";
-import { GROUP_COLORS } from "@/lib/constants";
 import { getGroupColor } from "@/lib/color-utils";
 import { computeOrbitalParams, parseIntlDesignator } from "@/lib/orbit-utils";
 import { STATIC_SATELLITE_METADATA } from "@/lib/satellite-metadata";

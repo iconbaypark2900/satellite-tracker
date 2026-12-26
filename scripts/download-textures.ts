@@ -17,9 +17,6 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEXTURE_DIR = path.resolve(__dirname, "../public/textures");
 
-// Use https-compatible protocol
-const protocol = "https";
-
 // Texture sources — verified reachable, public domain (NASA) / MIT (three.js)
 const TEXTURES = [
   {

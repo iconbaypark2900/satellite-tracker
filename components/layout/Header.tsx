@@ -13,7 +13,7 @@ import { useSatelliteStore, useSatellites } from "@/lib/satellite-store";
 import { formatMinutes } from "@/lib/time-utils";
 import { useSunPosition } from "@/hooks/useSunPosition";
 import { useObserver } from "@/lib/satellite-store";
-import { DEG_TO_RAD, RAD_TO_DEG, EARTH_RADIUS_KM } from "@/lib/constants";
+import { DEG_TO_RAD, RAD_TO_DEG } from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/globe", label: "🌍 Globe" },

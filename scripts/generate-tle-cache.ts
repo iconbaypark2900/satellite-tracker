@@ -15,7 +15,6 @@ import * as path from "path";
 import { fileURLToPath } from "url";
 import { fetchAllTles, parseTleText } from "@/lib/tle-client";
 import { TleSet, SatelliteGroup } from "@/types";
-import { CELESTRAK_TLE_GROUPS } from "@/lib/constants";
 
 /**
  * Mirror TLE sources used when Celestrak is unreachable (it blocks some

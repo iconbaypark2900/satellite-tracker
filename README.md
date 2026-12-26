@@ -46,7 +46,7 @@ The full PRD with the Next.js + Three.js architecture is in [`docs/PRD.md`](docs
 
 ```bash
 # Clone & install
-git clone https://github.com/Quantum-Global-Group/satellite-tracker.git
+git clone https://github.com/iconbaypark2900/satellite-tracker.git
 cd satellite-tracker
 pnpm install
 
@@ -105,10 +105,12 @@ Predictions are validated against **JPL Horizons** (see
 [`docs/VALIDATION.md`](docs/VALIDATION.md) for methodology and
 limitations — reproduce with `pnpm validate`):
 
-- Topocentric ISS predictions agree with Horizons to a **median 0.005°
-  all-sky / 0.039° during passes** over 48h (≈ 1/10 of a Moon-width)
-- Slant range agrees to **0.4 km median** (inside SGP4's 1-3 km envelope)
-- **12/12 pass culminations** matched within the 1-minute sampling grid
+- Over the 48 hours after its element set was issued, the predicted position of
+  the ISS is a **median 0.015° from Horizons during passes** (worst 0.14°, about
+  a quarter of a Moon-width) and 0.002° over the whole sky
+- Slant range agrees to **0.15 km median, 1.1 km worst** (inside SGP4's 1-3 km
+  envelope)
+- **11/11 pass culminations** matched within the 1-minute sampling grid
 - Documented error growth vs TLE age; per-satellite TLE epoch age is
   surfaced in the UI
 
@@ -172,7 +174,7 @@ honest per-item checklist. Summary:
 
 ## Contributing
 
-Pull requests welcome! See [`docs/PRD.md`](docs/PRD.md) for full architecture and technical decisions.
+Pull requests are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the commands to run first, [`docs/STANDARDS.md`](docs/STANDARDS.md) the standards the code follows, and [`docs/PRD.md`](docs/PRD.md) the architecture and technical decisions.
 
 ---
 
